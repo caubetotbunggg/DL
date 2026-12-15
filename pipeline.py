@@ -144,6 +144,14 @@ class Pipeline:
     def native_z(self,rgb):
         return self.enc(F.interpolate(rgb,size=(256,256),mode="bicubic",align_corners=False),self.tt.latent_tokens)
 
+    def encode_patch(self, patch, method):
+        """Run the shared SwinIR backbone and TiTok encoder path for one patch."""
+        if method == "native":
+            return self.native_z(self.swin(patch))
+        if method == "B_stride":
+            return self.from_patch(self.bridges[method](self.swin_features(patch)))
+        raise ValueError(f"Unsupported encoder method: {method}")
+
     def decode(self,z):
         mixed,_,k,_,_=self.pred(z,task_id=2)
         assert int(k.item())==24
@@ -156,7 +164,7 @@ class Pipeline:
         lp,meta=self.prepare(lq,target_size=512)
         outputs=[]
         for x in lp.split(1):
-            z=self.native_z(self.swin(x)) if method=="native" else self.from_patch(self.bridges[method](self.swin_features(x)))
+            z=self.encode_patch(x, method)
             outputs.append(self.decode(z))
         y=self.reconstruct(torch.cat(outputs),meta,target_size=512)
         assert y.shape==lq.shape and torch.isfinite(y).all()

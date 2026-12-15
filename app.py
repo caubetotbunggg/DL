@@ -77,7 +77,7 @@ with gr.Blocks(title="Direct Feature Bridge") as app:
     with gr.Row():
         image = gr.Image(type="pil", label="Ảnh suy giảm")
         with gr.Column():
-            benchmark = gr.Checkbox(value=False, label="Đo thời gian 3 lần (chậm hơn)")
+            benchmark = gr.Checkbox(value=False, label="Đo phục hồi + phân đoạn 3 lần (chậm hơn)")
             button = gr.Button("Compare", variant="primary")
     examples = sorted((PROJECT / "examples").glob("*_input.png"))
     if examples:
@@ -91,7 +91,7 @@ with gr.Blocks(title="Direct Feature Bridge") as app:
             with gr.Column():
                 outputs.extend([gr.Image(label=name + " — ảnh", interactive=False),
                                 gr.Image(label=name + " — segmentation", interactive=False)])
-    timing = gr.Textbox(label="Thời gian tham khảo", interactive=False, lines=4)
+    timing = gr.Textbox(label="Thời gian tham khảo", interactive=False, lines=6)
     button.click(callback, inputs=[image, benchmark], outputs=outputs + [timing],
                  concurrency_limit=1, api_name=False)
 

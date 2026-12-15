@@ -21,6 +21,8 @@ BRIDGE_DEVICE=mps ./run_local.sh
 
 Đối với MPS và CPU, demo chấp nhận ảnh từ 16 đến 512 pixel mỗi cạnh; ảnh lớn hơn cần được thu nhỏ trước. `PYTORCH_ENABLE_MPS_FALLBACK=1` cho phép các phép toán không được MPS hỗ trợ chạy bằng CPU. Thời gian trong demo chỉ để tham khảo, không phải benchmark T4.
 
+Demo hiển thị thời gian riêng cho **encoder** (SwinIR và TiTok encoder, bao gồm Bridge trên nhánh Bridge). Hai đường chạy cùng các patch của ảnh; thời gian tạo patch, decoder và phân đoạn không được tính. Mỗi đường được làm nóng một lượt, sau đó lấy trung vị 5 lượt có đồng bộ GPU. Phần phục hồi toàn ảnh và phân đoạn được đo riêng; hộp chọn cho phép đo phần này 3 lượt sau làm nóng. Đây là phép đo tương tác, có thể thay đổi theo ảnh và tải máy.
+
 ## Cài trên máy khác
 
 Cần Python 3.10–3.13, Git, và bộ trọng số tương ứng với `checkpoints/contract.json`. `run_local.sh` tạo `.venv` và cài thư viện nếu chưa có. Ở lần khởi tạo model đầu tiên, chương trình tự clone TaskTok và checkout commit `1d2105f9a12456630123e9e6e19987af12057937` nếu chưa có thư mục `TaskTok/`; cần Internet cho bước đó. Có thể đặt `TASKTOK_REPO` trỏ đến một checkout sạch đúng commit.

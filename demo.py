@@ -45,7 +45,38 @@ def compare(pipe, image, benchmark=False):
         results.extend([as_image(y),color_mask(mask)])
         times.append(float(np.median(durations)))
         del y,mask
-    note=(f"Device: {pipe.device} | {'median of 3 measured runs after warm-up' if benchmark else 'one measured run (may include cold-start overhead)'}\n"
-          f"Full-image restoration + segmentation: degraded {times[0]:.1f} ms | TaskTok {times[1]:.1f} ms | Bridge B {times[2]:.1f} ms.\n"
-          "Interactive timings are not the formal T4 benchmark. No ground-truth segmentation is supplied.")
+    # Match the experiment's encoder scope: SwinIR + TiTok encoding, including
+    # the Bridge convolution on its path, but excluding decoder and segmentation.
+    # Extract patches once, outside the timed region, for the same image on each path.
+    with torch.no_grad():
+        patches, _ = pipe.prepare(lq, target_size=512)
+        patch_list = tuple(patches.split(1))
+        encoder_times = []
+        for method in ("native", "B_stride"):
+            def encode_all():
+                for patch in patch_list:
+                    z = pipe.encode_patch(patch, method)
+                    del z
+            encode_all()
+            sync()
+            samples = []
+            for _ in range(5):
+                sync()
+                start = time.perf_counter()
+                encode_all()
+                sync()
+                samples.append(1000 * (time.perf_counter() - start))
+            encoder_times.append(float(np.median(samples)))
+    native_ms, bridge_ms = encoder_times
+    saving = (1 - bridge_ms / native_ms) * 100 if native_ms else 0.0
+    note=(f"Thiết bị: {pipe.device} | Encoder: trung vị 5 lượt sau làm nóng, "
+          f"{len(patch_list)} patch/ảnh\n"
+          f"Encoder (SwinIR + TiTok): TaskTok {native_ms:.1f} ms | "
+          f"Bridge B {bridge_ms:.1f} ms | chênh lệch {saving:+.1f}% "
+          "(dương = Bridge nhanh hơn).\n"
+          f"Phục hồi toàn ảnh + phân đoạn: Degraded {times[0]:.1f} ms | "
+          f"TaskTok {times[1]:.1f} ms | Bridge B {times[2]:.1f} ms "
+          f"({'trung vị 3 lượt sau làm nóng' if benchmark else '1 lượt'}).\n"
+          "Encoder không gồm decoder hay phân đoạn; thời gian mang tính tham khảo, "
+          "không phải benchmark T4 và không có nhãn chuẩn.")
     return (*results,note)
