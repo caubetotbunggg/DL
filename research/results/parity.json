@@ -1,0 +1,8 @@
+{
+  "swin_features_max_abs": 0.0,
+  "encoder_tail_max_abs": 0.0,
+  "decoded_max_abs": 0.0,
+  "B_C_max_abs": 5.662441253662109e-06,
+  "B_C_relative_rms": 9.385132671013707e-07,
+  "K": 24
+}

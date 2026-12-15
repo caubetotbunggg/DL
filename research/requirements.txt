@@ -1,0 +1,16 @@
+# Install CUDA-compatible torch + torchvision first, matching the environment below.
+# Reference run: torch 2.11.0+cu130; the TaskTok source commit is pinned by pipeline.py.
+omegaconf
+timm
+einops
+huggingface-hub
+opencv-python-headless
+scikit-image
+scipy
+pandas
+matplotlib
+tabulate
+tqdm
+Pillow
+numpy
+gradio>=5,<7

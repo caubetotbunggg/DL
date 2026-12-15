@@ -1,0 +1,4 @@
+method,stored_restoration_params,bridge_params,stored_with_A_params,note
+native,414205959,0,425231436,includes inactive weights; no physical pruning
+A_pool,414344967,139008,425370444,includes inactive weights; no physical pruning
+B_stride,416418567,2212608,427444044,includes inactive weights; no physical pruning
