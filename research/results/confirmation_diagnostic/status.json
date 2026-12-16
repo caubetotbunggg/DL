@@ -1,0 +1,9 @@
+{
+  "status": "INCOMPLETE",
+  "completed": 0,
+  "planned": 1449,
+  "confirmation_inferred": 0,
+  "stage": "data_replay",
+  "error": "AttributeError(\"'function' object has no attribute 'sum'\")",
+  "elapsed_minutes": 9.917018809000002
+}

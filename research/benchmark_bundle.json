@@ -1,0 +1,51 @@
+{
+  "schema": "tdir_latency_bundle_v1",
+  "v0_original_sha256": "3896e6c8bf623ab6e5e677e07af831ecdfd158a6e8a5e7c275839d00ce3e4b4a",
+  "v0_stage": "da_hlf",
+  "v0_total_updates": 6000,
+  "v0_dev_record": {
+    "step": 1000,
+    "mae": 0.6360546082258225,
+    "constant_gain": 0.4598645267835969,
+    "cosine": 0.8811379879713058,
+    "std_ratio": 0.9059984982013702,
+    "token_variance": 1.7523572492599486,
+    "teacher_token_variance": 2.4182380950450897,
+    "PSNR": 17.69399404796279,
+    "SSIM": 0.44015750132501125,
+    "miou_A": 36.74944553431783,
+    "miou_B": 40.583461629221375,
+    "delta_A": -27.855315578300917,
+    "delta_B": -21.494886315220896,
+    "CI_A_low": -32.74440894352311,
+    "CI_A_high": -17.97295419053376,
+    "CI_B_low": -29.148765902154263,
+    "CI_B_high": -13.737919777722956
+  },
+  "historical_screen_n": 300,
+  "historical_accuracy": {
+    "TaskTok": {
+      "miou_A": 59.90258804641384,
+      "miou_B": 64.04960400893603
+    },
+    "Bridge B": {
+      "miou_A": 57.89138916424811,
+      "miou_B": 63.08847697800376
+    },
+    "V0 DA-HLF": {
+      "miou_A": 42.56908081660255,
+      "miou_B": 41.39556035706512
+    }
+  },
+  "source_commit": "1d2105f9a12456630123e9e6e19987af12057937",
+  "files": {
+    "pipeline.py": "04f0c12940eec4be4c9ef215545e1a2cc6000a617bae8935518b2afcbdbfef0e",
+    "v0.py": "fe62654c504bfbe40cd18171e2a68d2bacbcc3c4dfee652d39e7507f7d49fa60",
+    "checkpoints/V0_DA_HLF.pt": "eaed8d1ec594bc57f9599af4bcb62489782e8ea75455580238ca43fea04ce22b",
+    "checkpoints/A_pool.pt": "447201fc67eb4e0faad827842b0e6040ad376478cf04afd8599a2741e970695b",
+    "checkpoints/B_stride.pt": "7379b33ed82af6398a9c9b81abf746e433b5404116d9e9b6a3e7ae9297f6a885",
+    "checkpoints/contract.json": "7e54abe942e937f830faf348f9c1d61a9fa02f8d6046af4a13fa07b9be026005",
+    "checkpoints/selection.json": "1918736b7b9904c144c76b6eb84e38c1442a76fd3bd3fdbe43e1df681d7acfb4",
+    "checkpoints/titok_config.json": "a7280f738d964574a4bcbf93a3e9e1f6b2af98ec8ce0cf22a412b36b4eb3e935"
+  }
+}

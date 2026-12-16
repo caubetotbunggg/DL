@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE",
+  "completed_arms": [
+    "hlf",
+    "decoder_only",
+    "joint"
+  ],
+  "requested": [
+    "hlf",
+    "decoder_only",
+    "joint"
+  ],
+  "error": null,
+  "confirmation_opened": 0,
+  "elapsed_minutes": 116.28144061584999
+}

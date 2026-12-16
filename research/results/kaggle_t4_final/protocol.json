@@ -1,0 +1,33 @@
+{
+  "device": "cuda:0",
+  "hardware": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "source_commit": "1d2105f9a12456630123e9e6e19987af12057937",
+  "bundle_manifest_sha256": "da1064e764263253a8e001de629f2456620c0f8bedc13414190ab1ae1da10385",
+  "checkpoint_hashes": {
+    "Bridge B": "7379b33ed82af6398a9c9b81abf746e433b5404116d9e9b6a3e7ae9297f6a885",
+    "V0 original": "3896e6c8bf623ab6e5e677e07af831ecdfd158a6e8a5e7c275839d00ce3e4b4a",
+    "V0 weights only": "eaed8d1ec594bc57f9599af4bcb62489782e8ea75455580238ca43fea04ce22b"
+  },
+  "ids": [
+    "2011_000585",
+    "2008_004705",
+    "2010_003453",
+    "2007_007493",
+    "2010_005108",
+    "2008_004279",
+    "2011_002515",
+    "2008_008127",
+    "2009_001804",
+    "2009_000664"
+  ],
+  "precision": "FP32",
+  "patch_batch": 1,
+  "warmup": 10,
+  "encoder_repetitions": 50,
+  "full_repetitions": 30,
+  "confirmation_opened": 0,
+  "training": false,
+  "accuracy_source": "historical frozen 300-image screening; not measured in this run"
+}
